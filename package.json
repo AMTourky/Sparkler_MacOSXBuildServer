@@ -4,7 +4,9 @@
   "description": "A NodeJS Mac OS X Build server which provide RSS feed for Sparkle software update package",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "mocha test/**/*.test.js --timeout 5000",
+    "test:watch": "mocha test/**/*.test.js --watch",
+    "test:coverage": "nyc mocha test/**/*.test.js"
     },
     "keywords": [
     "build_server",
@@ -21,6 +23,12 @@
       "walk": "^2.3.9",
       "glob": "^6.0.4",
       "mustache": "^2.2.1"
+      },
+      "devDependencies": {
+        "mocha": "^10.2.0",
+        "chai": "^4.3.10",
+        "sinon": "^17.0.1",
+        "nyc": "^15.1.0"
       },
       "author": "AMTourky",
       "license": "ISC"
